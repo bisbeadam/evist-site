@@ -24,14 +24,14 @@
 <main>
   <img class="icon" src="/icon.png" alt="" width="96" height="96">
   <h1>eVist</h1>
-  <p id="msg">Aquest enllaç és un àlbum de fotos en format .pholio.</p>
-  <a id="open" class="btn" href="#">Obrir amb eVist</a>
+  <p id="msg"></p>
+  <a id="open" class="btn" href="#"></a>
   <p class="small">
-    No tens eVist?
-    <a href="https://github.com/bisbeadam/evist-site/releases/latest/download/eVist.apk">Baixa'l per a Android</a>.
+    <span id="noapp"></span>
+    <a id="apk" href="https://github.com/bisbeadam/evist-site/releases/latest/download/eVist.apk"></a>.
     <span id="ios-hint"></span>
   </p>
-  <p class="small"><a href="/suport">Com funciona</a> · <a href="/privadesa">Privadesa</a></p>
+  <p class="small"><a id="how" href="/suport"></a> · <a id="priv" href="/privadesa"></a></p>
 </main>
 <script>
   // Pàgina provisional. Si l'app està instal·lada, iOS i Android ni tan
@@ -39,17 +39,38 @@
   // .well-known. Qui arriba aquí no té l'app (o el sistema no ho ha
   // reconegut); li oferim el pholio:// com a segona oportunitat i la
   // descàrrega de l'APK.
-  const url = new URLSearchParams(location.search).get('url');
+  // Textos en català, castellà o anglès segons el navegador (o ?lang=).
+  const T = {
+    ca: { album: 'Aquest enllaç és un àlbum de fotos en format .pholio.', open: 'Obrir amb eVist',
+          home: 'eVist — àlbums de fotos .pholio.', noapp: 'No tens eVist?', apk: "Baixa'l per a Android",
+          ios: 'Per a iPhone, aviat a l’App Store.', how: 'Com funciona', priv: 'Privadesa' },
+    es: { album: 'Este enlace es un álbum de fotos en formato .pholio.', open: 'Abrir con eVist',
+          home: 'eVist — álbumes de fotos .pholio.', noapp: '¿No tienes eVist?', apk: 'Descárgalo para Android',
+          ios: 'Para iPhone, pronto en el App Store.', how: 'Cómo funciona', priv: 'Privacidad' },
+    en: { album: 'This link is a photo album in .pholio format.', open: 'Open with eVist',
+          home: 'eVist — .pholio photo albums.', noapp: "Don't have eVist?", apk: 'Get it for Android',
+          ios: 'For iPhone, coming soon to the App Store.', how: 'How it works', priv: 'Privacy' } };
+  const params = new URLSearchParams(location.search);
+  let lang = T[params.get('lang')] ? params.get('lang') : null;
+  for (const l of (navigator.languages || [navigator.language || 'en'])) {
+    if (lang) break; const c = l.toLowerCase().slice(0, 2); if (T[c]) lang = c; }
+  lang = lang || 'en';
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  const set = (id, s) => document.getElementById(id).textContent = s;
+  set('msg', t.album); set('open', t.open); set('noapp', t.noapp); set('apk', t.apk); set('how', t.how); set('priv', t.priv);
+  if (params.get('lang')) for (const id of ['how', 'priv']) document.getElementById(id).href += '?lang=' + lang;
+  const url = params.get('url');
   const btn = document.getElementById('open');
   if (url) {
     btn.href = 'pholio://open?url=' + encodeURIComponent(url);
   } else {
     btn.style.display = 'none';
-    document.getElementById('msg').textContent = 'eVist — àlbums de fotos .pholio.';
+    document.getElementById('msg').textContent = t.home;
   }
   // A l'iPhone l'APK no serveix de res: deixem clar que allà vindrà per l'App Store.
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
-    document.getElementById('ios-hint').textContent = 'Per a iPhone, aviat a l’App Store.';
+    document.getElementById('ios-hint').textContent = t.ios;
   }
 </script>
 </body>

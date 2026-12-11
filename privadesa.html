@@ -22,6 +22,9 @@
   .logo img { display:block; width:100%; height:100%; }
   header.top nav { margin-left:auto; display:flex; gap:14px; font-size:15px; }
   header.top a { color:inherit; }
+  .langs { display:flex; gap:8px; }
+  .langs a { color:var(--muted); text-decoration:none; }
+  html[data-lang="ca"] .langs [data-l="ca"], html[data-lang="es"] .langs [data-l="es"], html[data-lang="en"] .langs [data-l="en"] { color:var(--fg); font-weight:700; }
   h1 { font-size: 32px; line-height:1.15; margin: 8px 0 8px; }
   h2 { font-size: 22px; margin: 44px 0 10px; padding-top: 8px; border-top:1px solid var(--line); }
   h3 { font-size: 17px; margin: 22px 0 4px; }
@@ -40,25 +43,31 @@
   th { color: var(--muted); font-weight:600; font-size:14px; }
   .yes { color:#2e9e5b; font-weight:600; } .no { color:#d9534f; font-weight:600; }
   footer { color:var(--muted); font-size:14px; margin-top:48px; border-top:1px solid var(--line); padding-top:16px; }
-  html[data-lang="ca"] .en, html[data-lang="en"] .ca { display:none; }
+  html:not([data-lang="ca"]) .ca, html:not([data-lang="es"]) .es, html:not([data-lang="en"]) .en { display:none; }
 </style>
 <script>
-  // Català si el navegador és en català (o ?lang=ca); anglès per a la resta.
+  // Idioma: ?lang=, o el primer de la llista del navegador que sigui ca/es/en; anglès per defecte.
   (function () {
-    var q = new URLSearchParams(location.search).get('lang');
-    var l = q || ((navigator.language || 'en').toLowerCase().indexOf('ca') === 0 ? 'ca' : 'en');
-    document.documentElement.setAttribute('data-lang', l === 'ca' ? 'ca' : 'en');
-    document.documentElement.lang = l === 'ca' ? 'ca' : 'en';
+    var ok = ['ca','es','en'], q = new URLSearchParams(location.search).get('lang'), l = null;
+    if (ok.indexOf(q) >= 0) l = q;
+    else { var ls = navigator.languages || [navigator.language || 'en'];
+      for (var i = 0; i < ls.length && !l; i++) { var c = ls[i].toLowerCase().slice(0,2); if (ok.indexOf(c) >= 0) l = c; } }
+    l = l || 'en';
+    document.documentElement.setAttribute('data-lang', l); document.documentElement.lang = l;
+    if (q) document.addEventListener('DOMContentLoaded', function () {
+      // Si l'idioma s'ha triat a mà, el conservem en passar d'una pàgina a l'altra.
+      document.querySelectorAll('a.keep').forEach(function (a) { a.href += '?lang=' + l; });
+    });
   })();
 </script>
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="/"><img src="/icon.png" alt="eVist" width="44" height="44" onerror="this.replaceWith('eV')"></a>
+  <a class="logo keep" href="/"><img src="/icon.png" alt="eVist" width="44" height="44" onerror="this.replaceWith('eV')"></a>
   <nav>
-    <a href="/suport"><span class="ca">Ajuda</span><span class="en">Help</span></a>
-    <a href="/privadesa"><span class="ca">Privadesa</span><span class="en">Privacy</span></a>
-    <a class="ca" href="?lang=en">English</a><a class="en" href="?lang=ca">Català</a>
+    <a class="keep" href="/suport"><span class="ca">Ajuda</span><span class="es">Ayuda</span><span class="en">Help</span></a>
+    <a class="keep" href="/privadesa"><span class="ca">Privadesa</span><span class="es">Privacidad</span><span class="en">Privacy</span></a>
+    <span class="langs"><a data-l="ca" href="?lang=ca">CA</a><a data-l="es" href="?lang=es">ES</a><a data-l="en" href="?lang=en">EN</a></span>
   </nav>
 </header>
 <main>
@@ -78,7 +87,7 @@
 <h2>Serveis d'altres que hi intervenen</h2>
 <p><strong>El lloc on poses l'àlbum.</strong> Quan algú obre un àlbum, el seu dispositiu es connecta directament al servei on és el fitxer (Dropbox, el teu servidor…). Aquell servei veu l'adreça IP de qui s'hi connecta, com en qualsevol descàrrega, i hi aplica la seva pròpia política.</p>
 <p><strong>Apple, per al nom dels llocs.</strong> En crear un àlbum, l'app converteix les coordenades de les fotos en el nom de la població. Per fer-ho envia les coordenades al servei de mapes d'Apple, sense res que t'identifiqui.</p>
-<p><strong>iCloud, per a l'Apple TV.</strong> Si tries «Mostra a l'Apple TV», l'adreça i el títol d'aquell àlbum (i la clau, si en té) es desen a l'espai privat d'iCloud del teu compte perquè la tele els rebi. Nosaltres no hi tenim accés.</p>
+<p><strong>iCloud, per a l'Apple TV.</strong> Si tries «Mostrar a l'Apple TV», l'adreça i el títol d'aquell àlbum (i la clau, si en té) es desen a l'espai privat d'iCloud del teu compte perquè la tele els rebi. Nosaltres no hi tenim accés.</p>
 <p><strong>El visor web.</strong> La pàgina <code>evist.bblp.cat</code> s'allotja a GitHub Pages, que registra les visites com qualsevol servidor web. L'adreça de l'àlbum forma part de l'enllaç, de manera que GitHub la pot veure. Les fotos no passen per GitHub: el teu navegador les baixa directament d'on siguin. Si l'àlbum té clau, es desa només al teu navegador mentre dura la sessió.</p>
 
 <h2>Al dispositiu</h2>
@@ -89,6 +98,34 @@
 
 <h2>Canvis i contacte</h2>
 <p>Si aquesta política canvia, ho publicarem en aquesta pàgina. Per a qualsevol pregunta: <a href="mailto:evist@bblp.cat">evist@bblp.cat</a></p>
+</div>
+
+<div class="es">
+<h1>Política de privacidad</h1>
+<p class="lead">eVist no recoge datos tuyos. No hay cuentas, ni servidores nuestros, ni publicidad, ni analíticas.</p>
+<p>Última actualización: 11 de diciembre de 2026. Se aplica a eVist (iPhone y iPad), eVist Mc (Mac), eVist para Apple TV, eVist para Android y al visor web de <code>evist.bblp.cat</code>.</p>
+
+<h2>Lo que no hacemos</h2>
+<p>No tenemos ningún servidor que reciba tus fotos, tus álbumes ni ningún dato sobre ti. No usamos herramientas de analítica ni de publicidad, y no compartimos nada con terceros porque no tenemos nada que compartir.</p>
+
+<h2>Tus fotos</h2>
+<p>Para crear un álbum, la app pide acceso a tu fototeca o a la carpeta que elijas. Las fotos se procesan en tu dispositivo y el resultado es un archivo .pholio que se guarda donde tú dices. Ese archivo solo sale del dispositivo si tú lo subes a algún sitio.</p>
+<p>El archivo contiene las fotos y los vídeos, y también sus datos: fecha, cámara y, si la foto la tiene, la ubicación. Cualquier persona con quien compartas el álbum puede ver esos datos.</p>
+
+<h2>Servicios de otros que intervienen</h2>
+<p><strong>El sitio donde pones el álbum.</strong> Cuando alguien abre un álbum, su dispositivo se conecta directamente al servicio donde está el archivo (Dropbox, tu servidor…). Ese servicio ve la dirección IP de quien se conecta, como en cualquier descarga, y aplica su propia política.</p>
+<p><strong>Apple, para el nombre de los lugares.</strong> Al crear un álbum, la app convierte las coordenadas de las fotos en el nombre de la población. Para ello envía las coordenadas al servicio de mapas de Apple, sin nada que te identifique.</p>
+<p><strong>iCloud, para el Apple TV.</strong> Si eliges «Mostrar en el Apple TV», la dirección y el título de ese álbum (y la clave, si la tiene) se guardan en el espacio privado de iCloud de tu cuenta para que la tele los reciba. Nosotros no tenemos acceso.</p>
+<p><strong>El visor web.</strong> La página <code>evist.bblp.cat</code> se aloja en GitHub Pages, que registra las visitas como cualquier servidor web. La dirección del álbum forma parte del enlace, de modo que GitHub puede verla. Las fotos no pasan por GitHub: tu navegador las descarga directamente de donde estén. Si el álbum tiene clave, se guarda solo en tu navegador mientras dura la sesión.</p>
+
+<h2>En el dispositivo</h2>
+<p>La app guarda en el dispositivo la lista de tus álbumes y, en el llavero del sistema, las claves de los álbumes protegidos que has abierto. Se borran al borrar el álbum o desinstalar la app.</p>
+
+<h2>Menores</h2>
+<p>eVist no recoge datos de nadie, tampoco de menores.</p>
+
+<h2>Cambios y contacto</h2>
+<p>Si esta política cambia, lo publicaremos en esta página. Para cualquier pregunta: <a href="mailto:evist@bblp.cat">evist@bblp.cat</a></p>
 </div>
 
 <div class="en">
@@ -121,6 +158,7 @@
 
 <footer>
   <span class="ca">eVist és una aplicació de BBLP S.L. · Contacte: </span>
+  <span class="es">eVist es una aplicación de BBLP S.L. · Contacto: </span>
   <span class="en">eVist is an app by BBLP S.L. · Contact: </span>
   <a href="mailto:evist@bblp.cat">evist@bblp.cat</a>
 </footer>

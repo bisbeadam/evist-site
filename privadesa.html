@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ca" data-lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eVist — Privadesa</title>
+<meta name="description" content="Política de privadesa de l'eVist">
+<style>
+  :root { color-scheme: light dark; --accent: rgb(245,152,71); --on-accent:#1e1e1e;
+          --bg:#fff; --fg:#1d1d1f; --muted:#6e6e73; --card:#f2f2f4; --line:#e3e3e6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0e0e10; --fg:#f2f2f2; --muted:#9a9aa0; --card:#1c1c1f; --line:#2a2a2e; } }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--fg); }
+  body { font: 17px/1.55 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+  header.top { display:flex; align-items:center; gap:12px; padding: 16px; max-width:720px; margin:0 auto; }
+  .logo { width:36px; height:36px; border-radius:9px; background:var(--accent); color:var(--on-accent);
+          display:grid; place-items:center; font-weight:800; text-decoration:none; }
+  header.top nav { margin-left:auto; display:flex; gap:14px; font-size:15px; }
+  header.top a { color:inherit; }
+  h1 { font-size: 32px; line-height:1.15; margin: 8px 0 8px; }
+  h2 { font-size: 22px; margin: 44px 0 10px; padding-top: 8px; border-top:1px solid var(--line); }
+  h3 { font-size: 17px; margin: 22px 0 4px; }
+  p { margin: 0 0 14px; } .lead { font-size: 19px; color: var(--muted); }
+  a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  ol.steps { list-style:none; counter-reset:s; padding:0; margin: 18px 0; }
+  ol.steps > li { counter-increment:s; position:relative; padding: 14px 14px 14px 58px; margin-bottom:10px;
+                  background:var(--card); border-radius:14px; }
+  ol.steps > li::before { content: counter(s); position:absolute; left:14px; top:14px; width:30px; height:30px;
+                  border-radius:50%; background:var(--accent); color:var(--on-accent); font-weight:700;
+                  display:grid; place-items:center; }
+  ol.steps strong { display:block; margin-bottom:2px; }
+  .note { border-left: 3px solid var(--accent); padding: 8px 14px; background: var(--card); border-radius: 0 10px 10px 0; margin: 14px 0; }
+  table { width:100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 16px; }
+  th, td { text-align:left; padding: 8px 10px; border-bottom:1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight:600; font-size:14px; }
+  .yes { color:#2e9e5b; font-weight:600; } .no { color:#d9534f; font-weight:600; }
+  footer { color:var(--muted); font-size:14px; margin-top:48px; border-top:1px solid var(--line); padding-top:16px; }
+  html[data-lang="ca"] .en, html[data-lang="en"] .ca { display:none; }
+</style>
+<script>
+  // Català si el navegador és en català (o ?lang=ca); anglès per a la resta.
+  (function () {
+    var q = new URLSearchParams(location.search).get('lang');
+    var l = q || ((navigator.language || 'en').toLowerCase().indexOf('ca') === 0 ? 'ca' : 'en');
+    document.documentElement.setAttribute('data-lang', l === 'ca' ? 'ca' : 'en');
+    document.documentElement.lang = l === 'ca' ? 'ca' : 'en';
+  })();
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/">eV</a>
+  <nav>
+    <a href="/suport"><span class="ca">Ajuda</span><span class="en">Help</span></a>
+    <a href="/privadesa"><span class="ca">Privadesa</span><span class="en">Privacy</span></a>
+    <a class="ca" href="?lang=en">English</a><a class="en" href="?lang=ca">Català</a>
+  </nav>
+</header>
+<main>
+
+<div class="ca">
+<h1>Política de privadesa</h1>
+<p class="lead">L'eVist no recull dades teves. No hi ha comptes, ni servidors nostres, ni publicitat, ni analítiques.</p>
+<p>Darrera actualització: 11 de desembre de 2026. S'aplica a eVist (iPhone i iPad), eVist Mc (Mac), eVist per a Apple TV, eVist per a Android i al visor web d'<code>evist.bblp.cat</code>.</p>
+
+<h2>Què no fem</h2>
+<p>No tenim cap servidor que rebi les teves fotos, els teus àlbums ni cap dada sobre tu. No fem servir eines d'analítica ni de publicitat, i no compartim res amb tercers perquè no tenim res a compartir.</p>
+
+<h2>Les teves fotos</h2>
+<p>Per crear un àlbum, l'app demana accés a la teva fototeca o a la carpeta que triïs. Les fotos es processen al teu dispositiu i el resultat és un fitxer .pholio que es desa on tu dius. Aquest fitxer només surt del dispositiu si tu el puges en algun lloc.</p>
+<p>El fitxer conté les fotos i els vídeos, i també les seves dades: data, càmera i, si la foto en té, la ubicació. Qualsevol persona amb qui comparteixis l'àlbum pot veure aquestes dades.</p>
+
+<h2>Serveis d'altres que hi intervenen</h2>
+<p><strong>El lloc on poses l'àlbum.</strong> Quan algú obre un àlbum, el seu dispositiu es connecta directament al servei on és el fitxer (Dropbox, el teu servidor…). Aquell servei veu l'adreça IP de qui s'hi connecta, com en qualsevol descàrrega, i hi aplica la seva pròpia política.</p>
+<p><strong>Apple, per al nom dels llocs.</strong> En crear un àlbum, l'app converteix les coordenades de les fotos en el nom de la població. Per fer-ho envia les coordenades al servei de mapes d'Apple, sense res que t'identifiqui.</p>
+<p><strong>iCloud, per a l'Apple TV.</strong> Si tries «Mostra a l'Apple TV», l'adreça i el títol d'aquell àlbum (i la clau, si en té) es desen a l'espai privat d'iCloud del teu compte perquè la tele els rebi. Nosaltres no hi tenim accés.</p>
+<p><strong>El visor web.</strong> La pàgina <code>evist.bblp.cat</code> s'allotja a GitHub Pages, que registra les visites com qualsevol servidor web. L'adreça de l'àlbum forma part de l'enllaç, de manera que GitHub la pot veure. Les fotos no passen per GitHub: el teu navegador les baixa directament d'on siguin. Si l'àlbum té clau, es desa només al teu navegador mentre dura la sessió.</p>
+
+<h2>Al dispositiu</h2>
+<p>L'app desa al dispositiu la llista dels teus àlbums i, al clauer del sistema, les claus dels àlbums protegits que has obert. S'esborren en esborrar l'àlbum o desinstal·lar l'app.</p>
+
+<h2>Menors</h2>
+<p>L'eVist no recull dades de ningú, tampoc de menors.</p>
+
+<h2>Canvis i contacte</h2>
+<p>Si aquesta política canvia, ho publicarem en aquesta pàgina. Per a qualsevol pregunta: <a href="mailto:evist@bblp.cat">evist@bblp.cat</a></p>
+</div>
+
+<div class="en">
+<h1>Privacy policy</h1>
+<p class="lead">eVist does not collect your data. There are no accounts, no servers of ours, no ads and no analytics.</p>
+<p>Last updated: 11 December 2026. Applies to eVist (iPhone and iPad), eVist Mc (Mac), eVist for Apple TV, eVist for Android and the web viewer at <code>evist.bblp.cat</code>.</p>
+
+<h2>What we don't do</h2>
+<p>We run no server that receives your photos, your albums or any data about you. We use no analytics or advertising tools, and we share nothing with third parties because we have nothing to share.</p>
+
+<h2>Your photos</h2>
+<p>To create an album, the app asks for access to your photo library or to the folder you choose. Photos are processed on your device and the result is a .pholio file saved where you say. That file only leaves the device if you upload it somewhere.</p>
+<p>The file holds the photos and videos and also their details: date, camera and, when the photo has it, location. Anyone you share the album with can see those details.</p>
+
+<h2>Other parties' services involved</h2>
+<p><strong>Where you host the album.</strong> When someone opens an album, their device connects directly to the service holding the file (Dropbox, your server…). That service sees the IP address of whoever connects, as with any download, under its own policy.</p>
+<p><strong>Apple, for place names.</strong> When creating an album, the app turns photo coordinates into the name of the town. To do so it sends the coordinates to Apple's maps service, with nothing identifying you.</p>
+<p><strong>iCloud, for Apple TV.</strong> If you choose "Show on Apple TV", that album's address and title (and its key, if it has one) are stored in your account's private iCloud space so the TV receives them. We have no access to it.</p>
+<p><strong>The web viewer.</strong> The page <code>evist.bblp.cat</code> is hosted on GitHub Pages, which logs visits like any web server. The album address is part of the link, so GitHub can see it. Photos do not pass through GitHub: your browser downloads them directly from where they are. If the album has a key, it is kept only in your browser for the session.</p>
+
+<h2>On the device</h2>
+<p>The app stores your list of albums on the device and, in the system keychain, the keys of protected albums you have opened. They are removed when you delete the album or uninstall the app.</p>
+
+<h2>Children</h2>
+<p>eVist collects no data from anyone, children included.</p>
+
+<h2>Changes and contact</h2>
+<p>If this policy changes, we will publish it on this page. Any question: <a href="mailto:evist@bblp.cat">evist@bblp.cat</a></p>
+</div>
+
+<footer>
+  <span class="ca">eVist és una aplicació de BBLP S.L. · Contacte: </span>
+  <span class="en">eVist is an app by BBLP S.L. · Contact: </span>
+  <a href="mailto:evist@bblp.cat">evist@bblp.cat</a>
+</footer>
+</main>
+</body>
+</html>

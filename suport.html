@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ca" data-lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eVist — Ajuda</title>
+<meta name="description" content="Com crear, allotjar i compartir un àlbum .pholio amb l'eVist">
+<style>
+  :root { color-scheme: light dark; --accent: rgb(245,152,71); --on-accent:#1e1e1e;
+          --bg:#fff; --fg:#1d1d1f; --muted:#6e6e73; --card:#f2f2f4; --line:#e3e3e6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0e0e10; --fg:#f2f2f2; --muted:#9a9aa0; --card:#1c1c1f; --line:#2a2a2e; } }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--fg); }
+  body { font: 17px/1.55 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+  header.top { display:flex; align-items:center; gap:12px; padding: 16px; max-width:720px; margin:0 auto; }
+  .logo { width:36px; height:36px; border-radius:9px; background:var(--accent); color:var(--on-accent);
+          display:grid; place-items:center; font-weight:800; text-decoration:none; }
+  header.top nav { margin-left:auto; display:flex; gap:14px; font-size:15px; }
+  header.top a { color:inherit; }
+  h1 { font-size: 32px; line-height:1.15; margin: 8px 0 8px; }
+  h2 { font-size: 22px; margin: 44px 0 10px; padding-top: 8px; border-top:1px solid var(--line); }
+  h3 { font-size: 17px; margin: 22px 0 4px; }
+  p { margin: 0 0 14px; } .lead { font-size: 19px; color: var(--muted); }
+  a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  ol.steps { list-style:none; counter-reset:s; padding:0; margin: 18px 0; }
+  ol.steps > li { counter-increment:s; position:relative; padding: 14px 14px 14px 58px; margin-bottom:10px;
+                  background:var(--card); border-radius:14px; }
+  ol.steps > li::before { content: counter(s); position:absolute; left:14px; top:14px; width:30px; height:30px;
+                  border-radius:50%; background:var(--accent); color:var(--on-accent); font-weight:700;
+                  display:grid; place-items:center; }
+  ol.steps strong { display:block; margin-bottom:2px; }
+  .note { border-left: 3px solid var(--accent); padding: 8px 14px; background: var(--card); border-radius: 0 10px 10px 0; margin: 14px 0; }
+  table { width:100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 16px; }
+  th, td { text-align:left; padding: 8px 10px; border-bottom:1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight:600; font-size:14px; }
+  .yes { color:#2e9e5b; font-weight:600; } .no { color:#d9534f; font-weight:600; }
+  footer { color:var(--muted); font-size:14px; margin-top:48px; border-top:1px solid var(--line); padding-top:16px; }
+  html[data-lang="ca"] .en, html[data-lang="en"] .ca { display:none; }
+</style>
+<script>
+  // Català si el navegador és en català (o ?lang=ca); anglès per a la resta.
+  (function () {
+    var q = new URLSearchParams(location.search).get('lang');
+    var l = q || ((navigator.language || 'en').toLowerCase().indexOf('ca') === 0 ? 'ca' : 'en');
+    document.documentElement.setAttribute('data-lang', l === 'ca' ? 'ca' : 'en');
+    document.documentElement.lang = l === 'ca' ? 'ca' : 'en';
+  })();
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/">eV</a>
+  <nav>
+    <a href="/suport"><span class="ca">Ajuda</span><span class="en">Help</span></a>
+    <a href="/privadesa"><span class="ca">Privadesa</span><span class="en">Privacy</span></a>
+    <a class="ca" href="?lang=en">English</a><a class="en" href="?lang=ca">Català</a>
+  </nav>
+</header>
+<main>
+
+<!-- ======================= CATALÀ ======================= -->
+<div class="ca">
+<h1>Com funciona l'eVist</h1>
+<p class="lead">Fas un àlbum amb les teves fotos, n'envies un enllaç, i qui el rep el veu al mòbil, a l'ordinador o a la tele. Sense comptes i amb la qualitat original.</p>
+
+<h2>La idea, en quatre passos</h2>
+<ol class="steps">
+  <li><strong>Crees l'àlbum</strong>Tries les fotos i els vídeos, hi poses un títol, i l'eVist ho desa tot en un sol fitxer acabat en <code>.pholio</code>.</li>
+  <li><strong>El puges a un lloc teu</strong>Per exemple, a la teva carpeta de Dropbox. L'eVist no té servidors: el fitxer és teu i és on tu decideixes.</li>
+  <li><strong>L'afegeixes a l'eVist amb el seu enllaç</strong>Copies l'enllaç de compartir de Dropbox i l'enganxes a «Afegeix un àlbum».</li>
+  <li><strong>El comparteixes des de l'eVist</strong>El botó de compartir genera un enllaç que comença per <code>evist.bblp.cat</code>. Aquest és el que envies per WhatsApp, correu o Missatges.</li>
+</ol>
+<div class="note">Qui rep l'enllaç no ha d'instal·lar res: el toca i veu l'àlbum al navegador. Si té l'eVist instal·lat, s'obre directament a l'app.</div>
+
+<h2>1. Crear un àlbum</h2>
+<h3>Al Mac (eVist Mc)</h3>
+<ol class="steps">
+  <li><strong>Tria d'on surten les fotos</strong>Un àlbum de l'app Fotos, o una carpeta del Finder amb fotos i vídeos.</li>
+  <li><strong>Posa-hi títol</strong>A la barra de baix: el títol, un subtítol si vols, i l'interruptor de protecció amb clau.</li>
+  <li><strong>Prem «Crear .pholio»</strong>Et demanarà on desar el fitxer. El procés pot trigar una estona si hi ha moltes fotos o vídeos llargs.</li>
+</ol>
+<h3>A l'iPhone o l'iPad (eVist)</h3>
+<ol class="steps">
+  <li><strong>«Àlbum nou»</strong>Selecciona les fotos i els vídeos de la teva fototeca.</li>
+  <li><strong>Títol i subtítol</strong>I prem «Crea l'àlbum .pholio».</li>
+  <li><strong>Desa el fitxer</strong>A l'app Fitxers, dins de la carpeta de Dropbox si la tens al telèfon.</li>
+</ol>
+<p>Dins del fitxer hi ha cada foto en diverses mides (una miniatura, una per a pantalles i una per a televisors 4K) i també l'original. Per això l'àlbum es veu de seguida fins i tot si és molt gran: l'app només baixa el tros que necessita.</p>
+
+<h2>2. On posar el fitxer</h2>
+<p>Cal un lloc que entregui el fitxer directament quan algú el demana. No tots els serveis ho fan:</p>
+<table>
+  <tr><th>Servei</th><th>Funciona?</th><th></th></tr>
+  <tr><td>Dropbox</td><td class="yes">Sí</td><td>El més senzill. Serveix el compte gratuït.</td></tr>
+  <tr><td>Un servidor web o un NAS (Synology, QNAP…)</td><td class="yes">Sí</td><td>Si en tens un amb accés des de fora.</td></tr>
+  <tr><td>iCloud Drive</td><td class="no">No</td><td>L'enllaç obre una pàgina web, no el fitxer.</td></tr>
+  <tr><td>Google Drive</td><td class="no">No</td><td>El mateix, i amb fitxers grans hi posa un avís pel mig.</td></tr>
+</table>
+<h3>Amb Dropbox</h3>
+<ol class="steps">
+  <li><strong>Posa el .pholio a la teva carpeta de Dropbox</strong>I espera que acabi de pujar.</li>
+  <li><strong>Copia l'enllaç</strong>Botó dret sobre el fitxer → «Copia l'enllaç de Dropbox» (o «Comparteix» → «Copia l'enllaç»).</li>
+</ol>
+<p>No cal tocar res de l'enllaç: l'eVist ja el converteix a la forma que necessita.</p>
+
+<h2>3. Afegir-lo i compartir-lo</h2>
+<ol class="steps">
+  <li><strong>Afegeix l'àlbum</strong>A l'eVist, «Afegeix un àlbum», i enganxa-hi l'enllaç que has copiat.</li>
+  <li><strong>Comparteix</strong>Obre l'àlbum i prem el botó de compartir. Envia l'enllaç que et dona.</li>
+</ol>
+<p>Qui el rep pot veure'l de tres maneres: al navegador (sense instal·lar res), a l'app eVist de l'iPhone, el Mac o Android, i a l'Apple TV.</p>
+
+<h2>Veure'l a l'Apple TV</h2>
+<p>Instal·la l'eVist a l'Apple TV amb el mateix compte d'iCloud que al telèfon. A l'iPhone, llisca l'àlbum cap a la dreta i tria «Mostra a l'Apple TV». Al cap d'uns moments apareix a la tele, sense haver d'escriure res amb el comandament.</p>
+<p>Només hi van els àlbums que tu triïs: la resta es queden al telèfon.</p>
+
+<h2>Àlbums amb clau</h2>
+<p>En crear l'àlbum pots protegir-lo. L'eVist genera una clau (un codi QR i un text) i xifra les fotos amb ella. Sense la clau, el fitxer no es pot veure encara que algú el tingui.</p>
+<p>La clau l'has de fer arribar tu a qui vulguis, per un canal a part de l'enllaç. Si la perds no es pot recuperar: desa-la.</p>
+<div class="note">Les fotos i els vídeos van xifrats. El títol de l'àlbum, les dates i les dades de cada foto (càmera, ubicació) no: si no vols que es vegin, no posis l'àlbum en un lloc públic.</div>
+
+<h2>Preguntes freqüents</h2>
+<h3>«Aquest enllaç obre una pàgina web, no el fitxer de l'àlbum»</h3>
+<p>L'enllaç no apunta al fitxer sinó a una pàgina que l'ensenya. Passa amb iCloud i Google Drive, i amb Dropbox si l'enllaç és d'una carpeta i no del fitxer. Posa l'àlbum a Dropbox o en un servidor web i copia l'enllaç del fitxer .pholio.</p>
+<h3>L'àlbum va lent</h3>
+<p>Depèn de la connexió i d'on és el fitxer. Des d'un servidor propi sol anar més fluid que des de Dropbox.</p>
+<h3>Puc esborrar el fitxer de Dropbox?</h3>
+<p>Si l'esborres o el canvies de lloc, l'enllaç deixa de funcionar per a tothom. L'àlbum existeix mentre el fitxer sigui on era.</p>
+<h3>Qui rep l'àlbum pot baixar les fotos?</h3>
+<p>Sí, en la qualitat original. L'eVist és per compartir fotos amb gent de confiança.</p>
+
+<h2>Contacte</h2>
+<p>Qualsevol dubte o problema: <a href="mailto:evist@bblp.cat">evist@bblp.cat</a></p>
+</div>
+
+<!-- ======================= ENGLISH ======================= -->
+<div class="en">
+<h1>How eVist works</h1>
+<p class="lead">Make an album from your photos, send a link, and whoever gets it can watch it on a phone, a computer or the TV. No accounts, original quality.</p>
+
+<h2>The idea, in four steps</h2>
+<ol class="steps">
+  <li><strong>Create the album</strong>Pick photos and videos, give it a title, and eVist saves everything in a single file ending in <code>.pholio</code>.</li>
+  <li><strong>Upload it somewhere of yours</strong>Your Dropbox folder, for example. eVist has no servers: the file is yours and lives where you decide.</li>
+  <li><strong>Add it to eVist with its link</strong>Copy the Dropbox sharing link and paste it into "Add album".</li>
+  <li><strong>Share it from eVist</strong>The share button produces a link starting with <code>evist.bblp.cat</code>. That is the one to send by WhatsApp, email or Messages.</li>
+</ol>
+<div class="note">Whoever gets the link doesn't need to install anything: they tap it and see the album in the browser. If they have eVist installed, it opens in the app.</div>
+
+<h2>1. Creating an album</h2>
+<h3>On the Mac (eVist Mc)</h3>
+<ol class="steps">
+  <li><strong>Choose where the photos come from</strong>An album from the Photos app, or a Finder folder with photos and videos.</li>
+  <li><strong>Give it a title</strong>In the bottom bar: title, an optional subtitle, and the password protection switch.</li>
+  <li><strong>Press "Create .pholio"</strong>You will be asked where to save the file. It can take a while with many photos or long videos.</li>
+</ol>
+<h3>On iPhone or iPad (eVist)</h3>
+<ol class="steps">
+  <li><strong>"New Album"</strong>Select photos and videos from your library.</li>
+  <li><strong>Title and subtitle</strong>Then press "Create .pholio album".</li>
+  <li><strong>Save the file</strong>In the Files app, inside your Dropbox folder if you have it on the phone.</li>
+</ol>
+<p>The file holds each photo in several sizes (a thumbnail, one for screens, one for 4K TVs) plus the original. That is why an album opens right away even when it is very large: the app only downloads the part it needs.</p>
+
+<h2>2. Where to put the file</h2>
+<p>It needs a place that hands over the file itself when asked. Not every service does:</p>
+<table>
+  <tr><th>Service</th><th>Works?</th><th></th></tr>
+  <tr><td>Dropbox</td><td class="yes">Yes</td><td>The simplest. A free account is enough.</td></tr>
+  <tr><td>A web server or a NAS (Synology, QNAP…)</td><td class="yes">Yes</td><td>If you have one reachable from outside.</td></tr>
+  <tr><td>iCloud Drive</td><td class="no">No</td><td>The link opens a web page, not the file.</td></tr>
+  <tr><td>Google Drive</td><td class="no">No</td><td>Same, and large files get a warning page in between.</td></tr>
+</table>
+<h3>With Dropbox</h3>
+<ol class="steps">
+  <li><strong>Put the .pholio in your Dropbox folder</strong>And wait until it finishes uploading.</li>
+  <li><strong>Copy the link</strong>Right-click the file → "Copy Dropbox link" (or "Share" → "Copy link").</li>
+</ol>
+<p>You don't need to edit the link: eVist converts it to the form it needs.</p>
+
+<h2>3. Adding and sharing it</h2>
+<ol class="steps">
+  <li><strong>Add the album</strong>In eVist, "Add album", and paste the link you copied.</li>
+  <li><strong>Share</strong>Open the album and press the share button. Send the link it gives you.</li>
+</ol>
+<p>The recipient can watch it three ways: in the browser (nothing to install), in the eVist app on iPhone, Mac or Android, and on Apple TV.</p>
+
+<h2>Watching on Apple TV</h2>
+<p>Install eVist on the Apple TV with the same iCloud account as your phone. On the iPhone, swipe the album to the right and choose "Show on Apple TV". After a moment it appears on the TV, with nothing to type on the remote.</p>
+<p>Only the albums you choose go there; the rest stay on your phone.</p>
+
+<h2>Protected albums</h2>
+<p>You can protect an album when you create it. eVist generates a key (a QR code and a text) and encrypts the photos with it. Without the key the file cannot be viewed, even by someone who has it.</p>
+<p>You pass the key on yourself, separately from the link. It cannot be recovered if lost, so keep it safe.</p>
+<div class="note">Photos and videos are encrypted. The album title, the dates and each photo's details (camera, location) are not: if you don't want them seen, don't put the album in a public place.</div>
+
+<h2>Frequently asked questions</h2>
+<h3>"This link opens a web page, not the album file"</h3>
+<p>The link points to a page that shows the file, not to the file. That happens with iCloud and Google Drive, and with Dropbox when the link is to a folder. Put the album in Dropbox or on a web server and copy the link of the .pholio file itself.</p>
+<h3>The album is slow</h3>
+<p>It depends on the connection and on where the file is. Your own server is usually smoother than Dropbox.</p>
+<h3>Can I delete the file from Dropbox?</h3>
+<p>If you delete or move it, the link stops working for everyone. The album exists as long as the file stays where it was.</p>
+<h3>Can recipients download the photos?</h3>
+<p>Yes, in original quality. eVist is meant for sharing photos with people you trust.</p>
+
+<h2>Contact</h2>
+<p>Any question or problem: <a href="mailto:evist@bblp.cat">evist@bblp.cat</a></p>
+</div>
+
+<footer>
+  <span class="ca">eVist és una aplicació de BBLP S.L. · Contacte: </span>
+  <span class="en">eVist is an app by BBLP S.L. · Contact: </span>
+  <a href="mailto:evist@bblp.cat">evist@bblp.cat</a>
+</footer>
+</main>
+</body>
+</html>

@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>eVist — Ajuda</title>
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
 <meta name="description" content="Com crear, allotjar i compartir un àlbum .pholio amb l'eVist">
 <style>
   :root { color-scheme: light dark; --accent: rgb(245,152,71); --on-accent:#1e1e1e;
@@ -15,8 +17,9 @@
   body { font: 17px/1.55 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
   main { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
   header.top { display:flex; align-items:center; gap:12px; padding: 16px; max-width:720px; margin:0 auto; }
-  .logo { width:36px; height:36px; border-radius:9px; background:var(--accent); color:var(--on-accent);
+  .logo { width:44px; height:44px; border-radius:10px; overflow:hidden; background:var(--accent); color:var(--on-accent);
           display:grid; place-items:center; font-weight:800; text-decoration:none; }
+  .logo img { display:block; width:100%; height:100%; }
   header.top nav { margin-left:auto; display:flex; gap:14px; font-size:15px; }
   header.top a { color:inherit; }
   h1 { font-size: 32px; line-height:1.15; margin: 8px 0 8px; }
@@ -51,7 +54,7 @@
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="/">eV</a>
+  <a class="logo" href="/"><img src="/icon.png" alt="eVist" width="44" height="44" onerror="this.replaceWith('eV')"></a>
   <nav>
     <a href="/suport"><span class="ca">Ajuda</span><span class="en">Help</span></a>
     <a href="/privadesa"><span class="ca">Privadesa</span><span class="en">Privacy</span></a>
@@ -85,8 +88,9 @@
 <ol class="steps">
   <li><strong>«Àlbum nou»</strong>Selecciona les fotos i els vídeos de la teva fototeca.</li>
   <li><strong>Títol i subtítol</strong>I prem «Crea l'àlbum .pholio».</li>
-  <li><strong>Desa el fitxer</strong>A l'app Fitxers, dins de la carpeta de Dropbox si la tens al telèfon.</li>
+  <li><strong>Desa el fitxer</strong>Quan acaba, s'obre la pantalla de Fitxers per triar on desar-lo. Sol obrir-se a iCloud Drive: torna enrere fins a «Ubicacions», entra a Dropbox i prem «Desa».</li>
 </ol>
+<div class="note">Si Dropbox no surt a la llista d'ubicacions, instal·la l'app de Dropbox al telèfon i activa-la a Fitxers → «Explora» → «⋯» → «Edita». Si deses l'àlbum a iCloud Drive el tindràs guardat, però no el podràs compartir des d'allà.</div>
 <p>Dins del fitxer hi ha cada foto en diverses mides (una miniatura, una per a pantalles i una per a televisors 4K) i també l'original. Per això l'àlbum es veu de seguida fins i tot si és molt gran: l'app només baixa el tros que necessita.</p>
 
 <h2>2. On posar el fitxer</h2>
@@ -160,8 +164,9 @@
 <ol class="steps">
   <li><strong>"New Album"</strong>Select photos and videos from your library.</li>
   <li><strong>Title and subtitle</strong>Then press "Create .pholio album".</li>
-  <li><strong>Save the file</strong>In the Files app, inside your Dropbox folder if you have it on the phone.</li>
+  <li><strong>Save the file</strong>When it finishes, the Files screen opens so you can choose where to save it. It usually opens in iCloud Drive: go back to "Locations", open Dropbox and press "Save".</li>
 </ol>
+<div class="note">If Dropbox is not in the list of locations, install the Dropbox app on the phone and turn it on in Files → "Browse" → "⋯" → "Edit". Saving the album to iCloud Drive keeps it safe, but you cannot share it from there.</div>
 <p>The file holds each photo in several sizes (a thumbnail, one for screens, one for 4K TVs) plus the original. That is why an album opens right away even when it is very large: the app only downloads the part it needs.</p>
 
 <h2>2. Where to put the file</h2>

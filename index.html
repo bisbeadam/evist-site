@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>eVist</title>
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
 <style>
   :root { color-scheme: light dark; --accent: rgb(245,152,71); }
   body { margin: 0; min-height: 100vh; display: grid; place-items: center;
          font: 17px/1.5 -apple-system, system-ui, sans-serif; padding: 24px; box-sizing: border-box; }
   main { max-width: 480px; text-align: center; }
+  .icon { width: 96px; height: 96px; border-radius: 22px; display: block; margin: 0 auto 16px; }
   h1 { font-size: 28px; margin: 0 0 8px; }
   p  { margin: 0 0 20px; opacity: .8; }
   a.btn { display: inline-block; padding: 14px 28px; border-radius: 14px;
@@ -19,6 +22,7 @@
 </head>
 <body>
 <main>
+  <img class="icon" src="/icon.png" alt="" width="96" height="96">
   <h1>eVist</h1>
   <p id="msg">Aquest enllaç és un àlbum de fotos en format .pholio.</p>
   <a id="open" class="btn" href="#">Obrir amb eVist</a>
@@ -27,6 +31,7 @@
     <a href="https://github.com/bisbeadam/evist-site/releases/latest/download/eVist.apk">Baixa'l per a Android</a>.
     <span id="ios-hint"></span>
   </p>
+  <p class="small"><a href="/suport">Com funciona</a> · <a href="/privadesa">Privadesa</a></p>
 </main>
 <script>
   // Pàgina provisional. Si l'app està instal·lada, iOS i Android ni tan
